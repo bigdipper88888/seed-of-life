@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>种下一颗种子 · 植物的一生</title>
+<meta name="description" content="依据强胜《植物学》（第二版）制作的植物生长观察程序">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-screen="home">
+<div class="app-grain" aria-hidden="true"></div>
+
+<!-- ============ 首页 ============ -->
+<section class="screen home is-active" data-screen="home" aria-hidden="false">
+  <div class="home__bg" id="homeBg" aria-hidden="true"></div>
+  <div class="home__veil" aria-hidden="true"></div>
+  <div class="home__chrome" aria-hidden="true">
+    <span>FIELD NOTE · 001</span>
+    <span>BOTANY / LIFE CYCLE</span>
+  </div>
+  <div class="home__specimen" aria-hidden="true">
+    <span>SEED</span>
+    <b>01</b>
+    <i></i>
+  </div>
+  <div class="home__inner">
+    <section class="garden" id="homeGarden" aria-label="我的花园">
+      <div class="garden__head">
+        <span class="garden__eyebrow">MY GARDEN</span>
+      <span class="garden__head-r">
+        <button class="garden__3d" type="button" data-goto="garden3d" aria-label="进入 3D 花园" title="进入 3D 花园">3D 花园</button>
+        <span class="garden__count" id="gardenCount"></span>
+        <button class="garden__life life-mini" id="homeLifeBtn" type="button" aria-label="查看生命周期进度" title="查看生命周期进度"></button>
+      </span>
+      </div>
+      <div class="garden__scroll" id="gardenScroll"><div class="garden__row" id="gardenRow"></div></div>
+    </section>
+    <p class="home__meta"><span>植物观察册</span>依据 强胜《植物学》（第二版）</p>
+    <h1 class="home__title">种下一颗种子</h1>
+    <p class="home__sub">关于植物的一生</p>
+    <div class="home__rule" aria-hidden="true"></div>
+    <button class="btn btn--seed" id="btnStart">
+      <svg class="seed-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.4c3.7 0 6.6 3.5 6.6 8.1 0 4.9-3 9-6.6 9s-6.6-4.1-6.6-9c0-4.6 2.9-8.1 6.6-8.1Z" fill="currentColor"/>
+        <path d="M12 6.1c1.4 1.7 2.1 3.7 2.1 5.8 0 2.1-.7 3.9-2.1 5.4-1.4-1.5-2.1-3.3-2.1-5.4 0-2.1.7-4.1 2.1-5.8Z" fill="#16281E" opacity=".38"/>
+        <path d="M12 1.4v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>种下一颗种子</span>
+      <span class="btn--seed__arrow" aria-hidden="true">↗</span>
+    </button>
+    <p class="home__hint">点击，开始观察一株植物的一生</p>
+    <p class="home__note">全部矢量绘图为示意重绘，仅供参考；每张图旁可点「查看原图」对照课本原图。</p>
+  </div>
+  <div class="home3d" id="home3d" role="button" tabindex="0" aria-label="进入 3D 花园">
+    <div class="home3d__frame">
+      <div class="home3d__canvas" id="home3dCanvas"></div>
+      <span class="home3d__badge">MY GARDEN · 3D</span>
+      <span class="home3d__enter"><b>进入花园</b><em>3D GARDEN</em></span>
+    </div>
+    <div class="home3d__foot">
+      <span class="home3d__count" id="home3dCount"></span>
+      <button class="home3d__life life-mini" id="home3dLife" type="button" aria-label="查看生命周期进度" title="查看生命周期进度"></button>
+    </div>
+  </div>
+  <nav class="jump" aria-label="直接进入某一节">
+    <p class="jump__t">直接进入</p>
+    <button class="jump__b" data-jump="part1"><i>01</i><span>种子</span><em>Part 1</em></button>
+    <button class="jump__b" data-jump="part2Intro"><i>02</i><span>萌发</span><em>Part 2</em></button>
+    <button class="jump__b" data-jump="part3Intro"><i>03</i><span>组织</span><em>Part 3</em></button>
+    <button class="jump__b" data-jump="p4intro"><i>04</i><span>根</span><em>Part 4</em></button>
+    <button class="jump__b" data-jump="stemIntro"><i>05</i><span>茎</span><em>Part 5</em></button>
+    <button class="jump__b" data-jump="leafStart"><i>06</i><span>叶</span><em>Part 6</em></button>
+    <button class="jump__b" data-jump="adaptStart"><i>07</i><span>适应</span><em>Part 7</em></button>
+    <button class="jump__b" data-jump="metaStart"><i>08</i><span>变态</span><em>Part 8</em></button>
+    <button class="jump__b" data-jump="flowerStart"><i>09</i><span>花</span><em>Part 9</em></button>
+    <button class="jump__b" data-jump="fruitStart"><i>10</i><span>种果</span><em>Part 10</em></button>
+    <button class="jump__b jump__b--alt" data-jump="notes"><i>▤</i><span>知识卡</span><em>复习</em></button>
+  </nav>
+  <div class="home__folio" aria-hidden="true">种子 · 萌发 · 组织 · 根 · 茎 · 叶 · 适应 · 变态 · 花 · 种果</div>
+</section>
+
+<!-- ============ Part 1 封面 ============ -->
+<section class="screen part" data-screen="part1" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 400 300" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <path d="M200,20 C300,20 340,110 336,180 C332,250 270,286 200,286 C130,286 68,250 64,180 C60,110 100,20 200,20 Z"/>
+      <path d="M200,46 C280,46 314,116 311,180 C308,240 258,262 200,262 C142,262 92,240 89,180 C86,116 120,46 200,46 Z" stroke-dasharray="6 7"/>
+      <path d="M200,120 C216,140 224,160 224,180 C224,200 216,220 200,240 C184,220 176,200 176,180 C176,160 184,140 200,120 Z"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 1</p>
+    <h2 class="part__title">种子</h2>
+    <p class="part__lead">每一株植物，都从一颗种子开始。<br>它安静地躺着，里面却已经写好了整株植物的草图。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H120" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M180 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M150 8c5 5 8 9 8 12s-3 7-8 12c-5-5-8-9-8-12s3-7 8-12Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="150" cy="20" r="2.4" fill="currentColor"/>
+        <circle cx="132" cy="20" r="1.4" fill="currentColor" opacity=".6"/>
+        <circle cx="168" cy="20" r="1.4" fill="currentColor" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="q1">继续</button></div>
+  </div>
+</section>
+
+<!-- ============ 问题一 ============ -->
+<section class="screen q-wrap" data-screen="q1" aria-hidden="true">
+  <div class="q-card" id="qCard">
+    <div class="seed-stage" id="q1Art"></div>
+    <div class="q-body">
+      <p class="q-eyebrow">问题 01</p>
+      <h2 class="q-title">你的种子，需要包括哪些结构？</h2>
+      <p class="q-desc">看着左边的种子轮廓想一想：一颗能长出植物的种子，里面必须有哪些部分？可多选，选好后确认这个组合。</p>
+      <p class="q-selection" id="qSelection"><b>0 / 3</b><span>个关键结构已选择</span></p>
+      <div class="chips" id="chips" role="group" aria-label="选择种子包含的结构">
+        <button class="chip" type="button" data-v="种皮" aria-pressed="false">种皮</button>
+        <button class="chip" type="button" data-v="有胚乳" aria-pressed="false">有胚乳</button>
+        <button class="chip" type="button" data-v="无胚乳" aria-pressed="false">无胚乳</button>
+        <button class="chip" type="button" data-v="胚" aria-pressed="false">胚</button>
+      </div>
+      <div class="q-actions">
+        <button class="btn btn--primary" id="btnConfirmQ1">确认这个组合</button>
+        <p class="q-feedback" id="qFeedback" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 问题二 ============ -->
+<section class="screen pick-screen" data-screen="q2" aria-hidden="true">
+  <div class="pick" id="q2Body"></div>
+</section>
+
+<!-- ============ 例子 / 图鉴 ============ -->
+<section class="screen ex" data-screen="example" aria-hidden="true">
+  <div class="ex__inner" id="exInner"></div>
+</section>
+
+<!-- ============ Part 2 开始页 ============ -->
+<section class="screen part p2-cover" data-screen="part2Intro" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 360" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <ellipse cx="210" cy="292" rx="92" ry="42"/>
+      <path d="M210 250 C210 200 210 150 210 100"/>
+      <path d="M210 170 C170 150 135 140 100 140 C130 190 170 205 210 195"/>
+      <path d="M210 170 C250 150 285 140 320 140 C290 190 250 205 210 195"/>
+      <path d="M210 250 C180 270 150 280 110 288"/>
+      <path d="M210 250 C240 270 270 280 310 288"/>
+      <path d="M60 310 C130 300 290 300 360 310" stroke-dasharray="6 8"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 2</p>
+    <h2 class="part__title">萌发和幼苗</h2>
+    <p class="part__lead">种子吸足水分，在土壤里安静地醒来。<br>先满足萌发的条件，再认识子叶出土与子叶留土两种幼苗。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H118" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M182 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M150 30V16" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        <path d="M150 18C140 10 132 10 126 14C132 22 142 24 150 22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 18C160 10 168 10 174 14C168 22 158 24 150 22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="150" cy="30" r="2.4" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" id="p2CoverStart" type="button">开始</button></div>
+  </div>
+</section>
+
+<!-- ============ Part 2 ============ -->
+<section class="screen p2" data-screen="part2" aria-hidden="true">
+  <div class="p2__inner" id="p2Inner"></div>
+</section>
+
+<!-- ============ 幼苗类型 ============ -->
+<section class="screen p2" data-screen="seedling" aria-hidden="true">
+  <div class="p2__inner" id="seedlingInner"></div>
+</section>
+
+<!-- ============ Part 3 开始页 ============ -->
+<section class="screen part p3-cover" data-screen="part3Intro" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 340" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <rect x="58" y="56" width="124" height="94" rx="12"/>
+      <rect x="198" y="46" width="148" height="112" rx="14"/>
+      <rect x="82" y="178" width="154" height="104" rx="14"/>
+      <rect x="254" y="184" width="112" height="94" rx="12"/>
+      <circle cx="120" cy="103" r="22"/>
+      <circle cx="272" cy="102" r="27"/>
+      <circle cx="158" cy="230" r="26"/>
+      <circle cx="310" cy="230" r="18"/>
+      <circle cx="95" cy="245" r="9"/>
+      <circle cx="217" cy="62" r="9"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 3</p>
+    <h2 class="part__title part__title--long">关于植物的一切</h2>
+    <p class="part__lead">在真正进入植物这一生前，先了解组成它的细胞、组织和维管系统。<br>点开每一张卡，看细节。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H112" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M188 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="132" cy="20" r="7"/><circle cx="150" cy="20" r="7"/><circle cx="168" cy="20" r="7"/>
+          <circle cx="132" cy="20" r="2.2" fill="currentColor"/><circle cx="150" cy="20" r="2.2" fill="currentColor"/><circle cx="168" cy="20" r="2.2" fill="currentColor"/>
+        </g>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="part3" type="button">开始</button></div>
+  </div>
+</section>
+
+<!-- ============ Part 3 ============ -->
+<section class="screen p3" data-screen="part3" aria-hidden="true">
+  <div class="p3__inner" id="p3Inner"></div>
+</section>
+
+<!-- ============ HUD ============ -->
+<div class="hud" id="hud" aria-hidden="true">
+  <span class="hud__brand">种下一颗种子</span>
+  <div class="hud__trail" id="hudStep" aria-label="学习进度"></div>
+  <span class="hud__right" id="hudRight">
+    <button class="hud__life life-mini" id="lifeBtn" type="button" aria-label="查看生命周期进度" title="查看生命周期进度"></button>
+    <span id="hudCount"></span>
+  </span>
+  <span class="hud__progress" aria-hidden="true"><i id="hudProgress"></i></span>
+</div>
+
+<!-- ============ Part 4 ============ -->
+<section class="screen p3 p4" data-screen="p4intro" aria-hidden="true">
+  <div class="p3__inner" id="p4Intro"></div>
+</section>
+<section class="screen p4s" data-screen="roots" aria-hidden="true">
+  <div class="p4__inner" id="rootsInner"></div>
+</section>
+<section class="screen p4s" data-screen="rootprimary" aria-hidden="true">
+  <div class="p4__inner" id="rootPrimary"></div>
+</section>
+<section class="screen p4s" data-screen="rootmat" aria-hidden="true">
+  <div class="p4__inner" id="rootMat"></div>
+</section>
+<section class="screen p4s" data-screen="rootcompare" aria-hidden="true">
+  <div class="p4__inner p4__inner--wide" id="rootCompare"></div>
+</section>
+<section class="screen p4s" data-screen="secondary" aria-hidden="true">
+  <div class="p4__inner p4__inner--wide" id="secondaryInner"></div>
+</section>
+<section class="screen p4s" data-screen="cambium" aria-hidden="true">
+  <div class="p4__inner p4__inner--wide" id="cambiumInner"></div>
+</section>
+<section class="screen p4s" data-screen="phellogen" aria-hidden="true">
+  <div class="p4__inner p4__inner--wide" id="phellogenInner"></div>
+</section>
+<section class="screen p4s" data-screen="laterals" aria-hidden="true">
+  <div class="p4__inner p4__inner--wide" id="lateralsInner"></div>
+</section>
+<section class="screen p4s" data-screen="microbes" aria-hidden="true">
+  <div class="p4__inner p4__inner--wide" id="microbesInner"></div>
+</section>
+
+<!-- ============ Part 5 茎 ============ -->
+<section class="screen part stem-cover" data-screen="stemIntro" aria-hidden="true">
+  <div class="stem-cover__art" id="stemCoverArt" aria-hidden="true"></div>
+  <div class="part__inner">
+    <p class="part__kicker">PART 5</p>
+    <h2 class="part__title">茎</h2>
+    <p class="part__lead">观察茎的结构和生长。<br>从茎尖开始，看它如何撑起叶片、运输水分与养料。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H120" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M180 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M150 8c5 5 8 9 8 12s-3 7-8 12c-5-5-8-9-8-12s3-7 8-12Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="150" cy="20" r="2.4" fill="currentColor"/>
+        <circle cx="132" cy="20" r="1.4" fill="currentColor" opacity=".6"/>
+        <circle cx="168" cy="20" r="1.4" fill="currentColor" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" id="stemStart">开始观察</button></div>
+  </div>
+</section>
+<section class="screen p4s" data-screen="stemBasic" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemBasicInner"></div></section>
+<section class="screen p4s" data-screen="stemBud" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemBudInner"></div></section>
+<section class="screen p4s" data-screen="stemBudTypes" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemBudTypesInner"></div></section>
+<section class="screen p4s" data-screen="stemTerms" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemTermsInner"></div></section>
+<section class="screen p4s" data-screen="stemTip" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemTipInner"></div></section>
+<section class="screen p4s" data-screen="stemTunica" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemTunicaInner"></div></section>
+<section class="screen p4s" data-screen="stemPrimary" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemPrimaryInner"></div></section>
+<section class="screen p4s" data-screen="stemDicotPrimary" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemDicotPrimaryInner"></div></section>
+<section class="screen p4s" data-screen="stemDicotVascular" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemDicotVascularInner"></div></section>
+<section class="screen p4s" data-screen="stemDicotSecondary" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemDicotSecondaryInner"></div></section>
+<section class="screen p4s" data-screen="stemDicotCambium" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemDicotCambiumInner"></div></section>
+<section class="screen p4s" data-screen="stemDicotPhellogen" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemDicotPhellogenInner"></div></section>
+<section class="screen p4s" data-screen="stemWoody" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemWoodyInner"></div></section>
+<section class="screen p4s" data-screen="stemMonocot" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemMonocotInner"></div></section>
+<section class="screen p4s" data-screen="stemCompare" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="stemCompareInner"></div></section>
+
+<!-- ============ Part 6 开始页 ============ -->
+<section class="screen part leaf-cover" data-screen="leafStart" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 460" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <path d="M210 40 C300 95 345 180 336 255 C328 325 280 375 210 405 C140 375 92 325 84 255 C75 180 120 95 210 40 Z"/>
+      <path d="M210 390 C205 300 205 190 210 60"/>
+      <path d="M208 340 C170 310 140 280 128 240"/>
+      <path d="M210 290 C172 260 148 226 138 188"/>
+      <path d="M212 352 C250 322 280 288 294 246"/>
+      <path d="M212 300 C250 270 274 236 286 198"/>
+      <path d="M210 405 C207 425 208 440 210 455"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 6</p>
+    <h2 class="part__title">叶</h2>
+    <p class="part__lead">从一片叶开始，认识光合作用与蒸腾作用。<br>再看叶的形态、发育、内部结构，以及叶柄基部的离层。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H120" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M180 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M150 31 C150 20 150 12 150 5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 19 C137 10 127 10 121 14 C127 22 138 25 150 22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 19 C163 10 173 10 179 14 C173 22 162 25 150 22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="150" cy="31" r="2.4" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="leafIntro" type="button">开始</button></div>
+  </div>
+</section>
+
+<!-- ============ Part 6 叶 ============ -->
+<section class="screen p4s" data-screen="leafIntro" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="leafIntroInner"></div></section>
+<section class="screen p4s" data-screen="leafMorph" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="leafMorphInner"></div></section>
+<section class="screen p4s" data-screen="leafDevelopment" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="leafDevelopmentInner"></div></section>
+<section class="screen p4s" data-screen="leafStructure" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="leafStructureInner"></div></section>
+<section class="screen p4s" data-screen="leafGymnosperm" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="leafGymnospermInner"></div></section>
+<section class="screen p4s" data-screen="leafAbscission" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="leafAbscissionInner"></div></section>
+
+<!-- ============ Part 7 植物对环境的适应 ============ -->
+<section class="screen part adapt-cover" data-screen="adaptStart" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 430" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <circle cx="316" cy="86" r="38"/>
+      <path d="M316 28v-14M316 158v-14M258 86h-14M388 86h-14M276 46l-10-10M366 136l-10-10M356 46l10-10M266 136l10-10" stroke-linecap="round" opacity=".65"/>
+      <path d="M198 342 C198 286 198 232 204 176"/>
+      <path d="M203 212 C162 194 132 168 116 130 C158 130 190 154 203 192"/>
+      <path d="M203 212 C244 194 274 168 290 130 C248 130 216 154 203 192"/>
+      <path d="M203 266 C160 248 132 222 118 186 C160 186 191 210 203 246"/>
+      <path d="M203 266 C246 248 274 222 288 186 C246 186 215 210 203 246"/>
+      <path d="M80 352 C112 342 142 352 172 352 C202 352 230 342 260 352 C290 362 320 352 346 342" stroke-linecap="round"/>
+      <path d="M68 382 C100 372 130 382 160 382 C190 382 218 372 248 382 C278 392 308 382 338 372" stroke-linecap="round" opacity=".55"/>
+      <path d="M198 342 C186 364 178 386 176 408M204 342 C216 364 224 386 226 408" stroke-linecap="round" opacity=".4"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 7</p>
+    <h2 class="part__title part__title--long">植物对环境的适应</h2>
+    <p class="part__lead">植物的营养器官已经完成生长。<br>接下来额外学习植物对环境的适应，先从水这个环境因素开始。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H112" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M188 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M150 31 C150 22 156 15 162 11" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 31 C150 22 144 15 138 11" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 31 C150 20 150 10 150 2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M138 35 C145 39 155 39 162 35" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".6"/>
+        <circle cx="150" cy="31" r="2.4" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="adaptIntro" type="button">开始</button></div>
+  </div>
+</section>
+
+<!-- ============ Part 7 内容 ============ -->
+<section class="screen p4s" data-screen="adaptIntro" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="adaptIntroInner"></div></section>
+
+<!-- ============ Part 8 营养器官的变态 ============ -->
+<section class="screen part meta-cover" data-screen="metaStart" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 430" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <path d="M210 106 C236 142 256 178 264 214 C278 282 252 360 210 406 C168 360 142 282 156 214 C164 178 184 142 210 106 Z"/>
+      <path d="M210 126 C204 230 204 310 210 394" opacity=".65"/>
+      <path d="M210 190 C184 172 160 148 146 118 C176 118 200 140 210 170"/>
+      <path d="M210 190 C236 172 260 148 274 118 C244 118 220 140 210 170"/>
+      <path d="M210 154 C198 122 184 96 166 72 C192 66 210 86 214 112"/>
+      <path d="M210 154 C222 122 236 96 254 72 C228 66 210 86 206 112"/>
+      <path d="M174 334 C190 350 200 368 202 392M246 334 C230 350 220 368 218 392" stroke-linecap="round" opacity=".45"/>
+      <path d="M176 220 C186 226 196 226 204 220M216 220 C224 226 234 226 244 220" stroke-linecap="round" opacity=".45"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 8</p>
+    <h2 class="part__title part__title--long">营养器官的变态</h2>
+    <p class="part__lead">根、茎、叶并不总是我们熟悉的样子。<br>为了贮藏、支持、攀援或捕虫，它们会发生显著的形态变化。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H120" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M180 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M150 5 C160 13 165 20 165 26 C165 35 158 39 150 39 C142 39 135 35 135 26 C135 20 140 13 150 5 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M146 18 C142 12 138 9 134 7M154 18 C158 12 162 9 166 7" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".7"/>
+        <circle cx="150" cy="27" r="2.2" fill="currentColor" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="metaIntro" type="button">开始</button></div>
+  </div>
+</section>
+
+<!-- ============ Part 8 内容 ============ -->
+<section class="screen p4s" data-screen="metaIntro" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="metaIntroInner"></div></section>
+<section class="screen p4s" data-screen="metaStorage" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="metaStorageInner"></div></section>
+
+<!-- ============ Part 9 花 ============ -->
+<section class="screen part flower-cover" data-screen="flowerStart" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 430" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <path d="M210 300 C210 250 210 200 210 150"/>
+      <path d="M210 300 C210 350 210 390 210 414"/>
+      <path d="M210 248 C170 226 142 196 126 160 C166 158 196 182 210 218"/>
+      <path d="M210 248 C250 226 278 196 294 160 C254 158 224 182 210 218"/>
+      <circle cx="210" cy="150" r="16"/>
+      <path d="M210 134 C230 100 255 84 280 74 C276 108 254 134 226 142"/>
+      <path d="M210 134 C190 100 165 84 140 74 C144 108 166 134 194 142"/>
+      <path d="M210 126 C210 92 210 66 210 44 C228 52 236 68 238 88"/>
+      <path d="M210 126 C210 92 210 66 210 44 C192 52 184 68 182 88"/>
+      <path d="M184 160 C166 152 146 152 126 160"/>
+      <path d="M236 160 C254 152 274 152 294 160"/>
+      <path d="M210 314 C210 290 210 266 210 240" stroke-dasharray="5 6" opacity=".55"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 9</p>
+    <h2 class="part__title">花</h2>
+    <p class="part__lead">植物从营养生长转入生殖生长，花先出现。<br>从花的结构到花芽分化、雄蕊与雌蕊，再到传粉和双受精。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H120" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M180 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <circle cx="150" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="150" cy="20" r="3" fill="currentColor"/>
+        <path d="M150 8 C160 2 170 2 178 6 C170 12 160 14 150 12M150 8 C140 2 130 2 122 6 C130 12 140 14 150 12" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="flowerRepro" type="button">开始</button></div>
+  </div>
+</section>
+
+<section class="screen p4s" data-screen="flowerRepro" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerReproInner"></div></section>
+<section class="screen p4s" data-screen="flowerIntro" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerIntroInner"></div></section>
+<section class="screen p4s" data-screen="flowerBud" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerBudInner"></div></section>
+<section class="screen p4s" data-screen="flowerAnther" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerAntherInner"></div></section>
+<section class="screen p4s" data-screen="flowerPollen" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerPollenInner"></div></section>
+<section class="screen p4s" data-screen="flowerMaleTerms" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerMaleTermsInner"></div></section>
+<section class="screen p4s" data-screen="flowerPistil" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerPistilInner"></div></section>
+<section class="screen p4s" data-screen="flowerOvuleDev" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerOvuleDevInner"></div></section>
+<section class="screen p4s" data-screen="flowerPollination" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerPollinationInner"></div></section>
+<section class="screen p4s" data-screen="flowerPollinationTypes" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerPollinationTypesInner"></div></section>
+<section class="screen p4s" data-screen="flowerFertilization" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="flowerFertilizationInner"></div></section>
+
+<!-- ============ Part 10 种子与果实 ============ -->
+<section class="screen part fruit-cover" data-screen="fruitStart" aria-hidden="true">
+  <svg class="part__ghost" viewBox="0 0 420 430" aria-hidden="true">
+    <g fill="none" stroke="#2C4A36" stroke-width="1.4">
+      <path d="M210 90 C260 130 290 180 296 238 C304 320 262 390 210 414 C158 390 116 320 124 238 C130 180 160 130 210 90 Z"/>
+      <path d="M210 110 C204 200 204 320 210 396"/>
+      <path d="M210 180 C170 160 146 132 134 104 C170 102 198 126 210 158"/>
+      <path d="M210 180 C250 160 274 132 286 104 C250 102 222 126 210 158"/>
+      <circle cx="210" cy="246" r="38"/>
+      <circle cx="196" cy="246" r="14"/>
+      <circle cx="224" cy="246" r="14"/>
+      <circle cx="210" cy="270" r="14"/>
+      <path d="M138 396 C170 380 250 380 282 396" stroke-dasharray="6 8" opacity=".55"/>
+      <path d="M120 418 C160 404 260 404 300 418" stroke-dasharray="6 8" opacity=".35"/>
+    </g>
+  </svg>
+  <div class="part__inner">
+    <p class="part__kicker">PART 10</p>
+    <h2 class="part__title part__title--long">种子与果实</h2>
+    <p class="part__lead">花完成了传粉与双受精。<br>接下来，胚珠成为种子，子房成为果实；植物把下一代交给风、水与远方。</p>
+    <div class="part__orn" aria-hidden="true">
+      <svg viewBox="0 0 300 40">
+        <path d="M0 20H112" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <path d="M188 20H300" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        <circle cx="150" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M150 9 C164 2 176 6 182 16 C168 22 156 22 150 28 C144 22 132 22 118 16 C124 6 136 2 150 9Z" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".7"/>
+        <circle cx="150" cy="26" r="2.2" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="part__cta"><button class="btn btn--primary" data-goto="seedTerms" type="button">开始</button></div>
+  </div>
+</section>
+
+<section class="screen p4s" data-screen="seedTerms" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="seedTermsInner"></div></section>
+<section class="screen p4s" data-screen="seedDev" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="seedDevInner"></div></section>
+<section class="screen p4s" data-screen="seedEmbryo" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="seedEmbryoInner"></div></section>
+<section class="screen p4s" data-screen="seedEndosperm" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="seedEndospermInner"></div></section>
+<section class="screen p4s" data-screen="seedAppendages" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="seedAppendagesInner"></div></section>
+<section class="screen p4s" data-screen="fruit" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="fruitInner"></div></section>
+<section class="screen p4s" data-screen="dispersal" aria-hidden="true"><div class="p4__inner p4__inner--wide" id="dispersalInner"></div></section>
+<section class="screen finale" data-screen="finale" aria-hidden="true">
+  <div class="finale__growth" id="finaleGrowth" aria-hidden="true"></div>
+  <div class="finale__inner" id="finaleInner"></div>
+</section>
+
+<!-- ============ 3D 花园 ============ -->
+<section class="screen garden3d" data-screen="garden3d" aria-hidden="true">
+  <div class="garden3d__stage" id="garden3dStage"></div>
+  <header class="garden3d__top">
+    <div class="garden3d__left">
+      <button class="garden3d__back" type="button" data-goto="home">← 返回花园</button>
+      <p class="garden3d__kicker">MY GARDEN · 3D</p>
+      <h2 class="garden3d__title">我的花园</h2>
+    </div>
+    <div class="garden3d__ops">
+      <span class="garden3d__count" id="garden3dCount"></span>
+      <button class="garden3d__reset" id="garden3dLabels" type="button" aria-pressed="true" title="显示或隐藏植物名称">隐藏名称</button>
+      <button class="garden3d__reset" id="garden3dReset" type="button">重置视角</button>
+    </div>
+  </header>
+  <div class="garden3d__tools" id="garden3dTools" role="group" aria-label="植物照料工具">
+    <button class="garden3d__tool" type="button" data-garden-tool="water" aria-pressed="false" title="选择浇水工具">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.1 4.2 5.1 7.2 5.1 10.2a5.1 5.1 0 1 1-10.2 0C6.9 10.2 8.9 7.2 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 13.6c.4 1.2 1.2 2 2.5 2.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg>
+      <span>浇水</span>
+    </button>
+    <button class="garden3d__tool" type="button" data-garden-tool="fert" aria-pressed="false" title="选择施肥工具">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13.2c-3.6 0-6.3-1.9-7.4-5.4 3.5-.2 6.3 1.7 7.4 5.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.1 10.4c2.8-.1 5-1.5 6-4.2-2.9-.1-5.1 1.4-6 4.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 14.7v4.2M16.4 16.8h4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>施肥</span>
+    </button>
+  </div>
+  <div class="garden3d__hint"><span>拖动旋转</span><i></i><span>缩放</span><i></i><span>点击植物说话</span><i></i><span>双击复位</span></div>
+  <div class="garden3d__fx" id="garden3dFx" aria-hidden="true"></div>
+  <div class="garden3d__bubbles" id="garden3dBubbles" aria-live="polite"></div>
+  <div class="garden3d__empty" id="garden3dEmpty" hidden>
+    <p class="garden3d__empty-k">YOUR GARDEN IS WAITING</p>
+    <h3>花园还是空的</h3>
+    <p>完成一轮学习，这里就会多出一盆植物。</p>
+    <button class="btn btn--primary" type="button" data-goto="part1">开始一轮</button>
+  </div>
+  <div class="garden3d__fallback" id="garden3dFallback" hidden>
+    <p>当前浏览器暂时无法显示 3D 花园。</p>
+    <button class="btn btn--primary" type="button" data-goto="home">返回花园</button>
+  </div>
+</section>
+
+<!-- ============ 知识卡抽屉 ============ -->
+<button class="notes-tab" id="notesTab" aria-label="打开知识卡">
+  <span class="notes-tab__label">收集</span>
+  <span class="notes-tab__count" id="notesCount">0</span>
+</button>
+<button class="notes-scrim" id="notesScrim" aria-label="关闭收集面板" tabindex="-1"></button>
+<aside class="notes" id="notesPanel" aria-hidden="true" aria-label="收集">
+  <div class="notes__hd">
+    <div>
+      <p class="notes__eyebrow">FIELD COLLECTION</p>
+      <div class="notes__tabs" role="tablist">
+        <button class="notes__tab is-on" data-tab="cards" role="tab" aria-selected="true">知识卡 <b id="nCards">0</b></button>
+      </div>
+    </div>
+    <button class="notes__close" id="notesClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="notes__body" id="notesBody"></div>
+  <div class="notes__foot">
+    <button class="btn btn--ghost btn--sm" id="btnSite">植物学术语 · 背诵 ↗</button>
+  </div>
+</aside>
+
+<!-- ============ 时间轴抽屉 ============ -->
+<button class="timeline-tab" id="timelineTab" aria-label="打开时间轴">
+  <span class="timeline-tab__label">时间轴</span>
+  <span class="timeline-tab__count" id="timelineCount">0</span>
+</button>
+<button class="notes-scrim timeline-scrim" id="timelineScrim" aria-label="关闭时间轴" tabindex="-1"></button>
+<aside class="notes timeline" id="timelinePanel" aria-hidden="true" aria-label="时间轴">
+  <div class="notes__hd">
+    <div>
+      <p class="notes__eyebrow">TRAIL TIMELINE</p>
+      <div class="timeline__head">
+        <span class="notes__title">时间轴</span>
+        <span class="timeline__meta" id="timelineMeta"></span>
+      </div>
+    </div>
+    <button class="notes__close" id="timelineClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="notes__body timeline__body" id="timelineBody"></div>
+</aside>
+
+<!-- ============ 通用模态 ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__bd"></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <p class="modal__badge" id="modalBadge">知识卡片</p>
+    <h3 class="modal__title" id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal__actions">
+      <button class="btn btn--primary" id="modalOk">继续</button>
+      <button class="btn btn--quiet" id="modalAlt" hidden></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 生命周期进度 ============ -->
+<div class="modal life-modal" id="lifeModal" aria-hidden="true">
+  <div class="modal__bd" id="lifeModalBd"></div>
+  <div class="modal__card life-card" role="dialog" aria-modal="true" aria-labelledby="lifeTitle">
+    <p class="modal__badge">VIEWING PROGRESS</p>
+    <h3 class="modal__title" id="lifeTitle">生命周期查看进度</h3>
+    <p class="life-sub">从种子开始：根 → 茎 → 叶 → 花 → 果 → 种子发育，最后再回到种子。</p>
+    <div class="life-ring-big" id="lifeRingBig"></div>
+    <p class="life-hint" id="lifeHint"></p>
+    <div class="modal__actions"><button class="btn btn--primary" id="lifeClose">好</button></div>
+  </div>
+</div>
+
+<!-- ============ 原图查看 ============ -->
+<div class="modal modal--view" id="viewModal" aria-hidden="true">
+  <div class="modal__bd"></div>
+  <div class="view__card" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <div class="view__hd">
+      <p class="view__title" id="viewTitle">参考原图</p>
+      <button class="view__close" id="viewClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="view__body" id="viewBody"></div>
+    <p class="view__src" id="viewSrc">来源：植物学（第二版）强胜 · 原图仅供对照，程序中的矢量图为示意重绘</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="drop" id="drop" aria-hidden="true"></div>
+<div class="page-wipe" id="pageWipe" aria-hidden="true"><span></span></div>
+
+<!-- 尾声落幕：两扇帷幕向中间合拢 -->
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain__panel curtain__panel--l"></div>
+  <div class="curtain__panel curtain__panel--r"></div>
+  <div class="curtain__valance"></div>
+</div>
+
+<!-- ============ 术语背诵网站 ============ -->
+<div class="site" id="siteModal" aria-hidden="true">
+  <div class="site__hd">
+    <p class="site__title">植物学术语 · 背诵<span>bigdipper88888.github.io/botany-voc</span></p>
+    <div class="site__ops">
+      <a class="btn btn--quiet btn--sm" href="https://bigdipper88888.github.io/botany-voc/" target="_blank" rel="noopener">新窗口打开 ↗</a>
+      <button class="site__close" id="siteClose" aria-label="关闭">✕</button>
+    </div>
+  </div>
+  <div class="site__body"><p class="site__tip">正在加载背诵页面…… 若一直空白，请点右上角「新窗口打开」。</p><iframe id="siteFrame" title="植物学术语背诵" allow="clipboard-write"></iframe></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/part4.js"></script>
+<script src="js/part5.js"></script>
+<script src="js/part6.js"></script>
+<script src="js/part7.js"></script>
+<script src="js/part8.js"></script>
+<script src="js/part9.js"></script>
+<script src="js/part10.js"></script>
+<script src="js/garden3d.js"></script>
+</body>
+</html>
